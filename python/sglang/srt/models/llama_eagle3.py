@@ -80,9 +80,9 @@ class LlamaDecoderLayer(LlamaDecoderLayer):
         residual: Optional[torch.Tensor],
     ) -> Tuple[torch.Tensor, torch.Tensor]:
 
-        residual = hidden_states
-        embeds = self.input_layernorm(embeds)
         hidden_states = self.hidden_norm(hidden_states)
+        embeds = self.input_layernorm(embeds)
+        residual = hidden_states
 
         hidden_states = torch.cat([embeds, hidden_states], dim=-1)
         # Self Attention
